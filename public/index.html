@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Blocky Obby</title>
+<style>
+  body { margin:0; overflow:hidden; font:700 16px "Trebuchet MS", sans-serif; color:#14213d; }
+  div { position:fixed; background:#fff; border:3px solid #14213d; border-radius:6px; padding:8px 14px; }
+  #hud { top:12px; left:12px; }
+  #help { bottom:12px; left:12px; font-size:13px; }
+  #msg { top:40%; left:50%; transform:translate(-50%,-50%); font-size:28px; text-align:center; }
+  canvas { display:block; }
+  canvas, #stick, #jump, #again { touch-action:none; user-select:none; -webkit-user-select:none; }
+  #stick, #jump, #again { display:none; }
+  #stick { left:24px; bottom:24px; width:120px; height:120px; padding:0; border-radius:50%; opacity:.75; }
+  #knob { position:absolute; left:35px; top:35px; width:50px; height:50px; border-radius:50%; background:#14213d; pointer-events:none; }
+  #jump { right:24px; bottom:40px; width:90px; height:90px; padding:0; border-radius:50%; line-height:90px; text-align:center; opacity:.85; }
+  #again { top:12px; right:12px; }
+  .touch #stick, .touch #jump, .touch #again { display:block; }
+  .touch #help { display:none; }
+</style>
+<div id="hud"></div>
+<div id="msg" hidden></div>
+<div id="help">Keyboard: WASD move, Space jump, Q/E or mouse drag to look, R restart<br>
+Controller: left stick move, right stick look, A jump, Start restart</div>
+<div id="stick"><span id="knob"></span></div>
+<div id="jump">Jump</div>
+<div id="again">Restart</div>
+<script>
+  if (matchMedia('(pointer: coarse)').matches) document.documentElement.classList.add('touch');
+  function fail(t) { const m = document.getElementById('msg'); m.textContent = t; m.hidden = false; }
+  addEventListener('error', e => fail('The game hit an error: ' + (e.message || 'a file failed to load')), true);
+  setTimeout(() => { if (!window.started) fail('The game did not start. Run npm start and open the server address, not the file.'); }, 8000);
+</script>
+<script type="module" src="/game.js"></script>
